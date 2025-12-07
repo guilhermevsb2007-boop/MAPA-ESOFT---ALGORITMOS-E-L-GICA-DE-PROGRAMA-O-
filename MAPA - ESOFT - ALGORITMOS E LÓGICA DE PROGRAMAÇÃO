@@ -1,0 +1,48 @@
+ALGORITMO: Cálculo do Maior Ticket Médio por Caixa
+
+INÍCIO maiorTicket ← 0 caixaMaiorTicket ← 0 numCaixa ← 0
+
+    ENQUANTO (verdadeiro) FAÇA
+        ESCREVA "Deseja cadastrar um caixa? (S/N): "
+        LEIA resp
+
+        SE resp = "N" OU resp = "n" ENTÃO
+            PARE
+        FIMSE
+
+        numCaixa ← numCaixa + 1
+        soma ← 0
+        qtdClientes ← 0
+
+        ENQUANTO (verdadeiro) FAÇA
+            ESCREVA "Digite o valor da compra do cliente (ou -1 para encerrar): "
+            LEIA valor
+
+            SE valor = -1 ENTÃO
+                PARE
+            FIMSE
+
+            soma ← soma + valor
+            qtdClientes ← qtdClientes + 1
+        FIMENQUANTO
+
+        SE qtdClientes > 0 ENTÃO
+            ticket ← soma / qtdClientes
+            ESCREVA "Caixa ", numCaixa, ": ", qtdClientes, " clientes, Ticket Médio = ", ticket
+
+            SE ticket > maiorTicket ENTÃO
+                maiorTicket ← ticket
+                caixaMaiorTicket ← numCaixa
+            FIMSE
+        SENÃO
+            ESCREVA "Caixa ", numCaixa, " não atendeu clientes."
+        FIMSE
+    FIMENQUANTO
+
+    SE caixaMaiorTicket > 0 ENTÃO
+        ESCREVA "Caixa com maior ticket médio: Caixa ", caixaMaiorTicket, " com média de ", maiorTicket
+    SENÃO
+        ESCREVA "Nenhum caixa foi cadastrado."
+    FIMSE
+
+FIM
